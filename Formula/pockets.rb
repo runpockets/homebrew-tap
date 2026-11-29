@@ -4,7 +4,7 @@
 class Pockets < Formula
   desc "Local-first home for personal self-hosted web apps"
   homepage "https://github.com/runpockets/pockets"
-  version "0.3.6"
+  version "0.4.0"
   license "Apache-2.0"
 
   depends_on "podman"
@@ -12,22 +12,22 @@ class Pockets < Formula
   on_macos do
     on_arm do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "71ff72e08d461372b19ddaddd2404b3e35075231aad51fcfc9f39da47ad65b7e"
+      sha256 "c5fbdbaf6f9bd5d944faa187d7ac97f15385085290c776934e5eee9489273460"
     end
     on_intel do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "18676cd848c6f113b883fbc79f11aec3c68d0aed42fca616fa76d1d8e7d11fca"
+      sha256 "43d0f950c29d2d76a8d4caca0931e6e0622de5077ec662200171b16c7478b33c"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "db5c7660c5599a1419fcdba20afd409bb6ce862154f05f038d582d50b2a72ffd"
+      sha256 "a5aef185c7758677fc88b461f9f1796ff39a79b9c8c7d5e5bb914925381dcab6"
     end
     on_intel do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "f54502aa33b7127dcf0688def582322b24d6c9b6532ec2e49eb4dd50659c6754"
+      sha256 "599d2a9b624dc30238b0e880de4f298806774a331e055598440d64782024b73f"
     end
   end
 
