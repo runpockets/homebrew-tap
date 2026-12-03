@@ -1,33 +1,31 @@
 # Homebrew Formula for `github.com/runpockets/homebrew-tap` (Formula/pockets.rb).
-# Installs both `pockets` and `podman` automatically on macOS (and Linuxbrew)
-# with zero Apple Developer code-signing certificates or Gatekeeper prompts.
+# Installs `pockets` on macOS (and Linuxbrew) without forcing Podman when
+# Docker or Podman Desktop is already installed.
 class Pockets < Formula
   desc "Local-first home for personal self-hosted web apps"
   homepage "https://github.com/runpockets/pockets"
-  version "0.4.1"
+  version "0.5.0"
   license "Apache-2.0"
-
-  depends_on "podman"
 
   on_macos do
     on_arm do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "13423aae4295331ce3a149b8826375f9885e2368be6ae18938c0cf12c4f5a7c0"
+      sha256 "2f1f754002b0ad0d0381da618b6dc2be002c96543647ff362e3bdaf5ca4c8136"
     end
     on_intel do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "41806fba2771a887a8bffcb9fb8acd6958126d220c5635aeae622ecc19b9933a"
+      sha256 "3e2157c555279b79803c7d7a64f9a0beb6ebd4a6090917dce51a3bb9b2c50314"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "e302f9bec79cb0e5fd513fca49dd9636dd4208c843794ef6f0ecfc7325b4e999"
+      sha256 "7e9a62404613188744a4df321b7affff6d60f39550c84a14bd5c7d67871bf025"
     end
     on_intel do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "183a1891bf406b7b07f482205e6c2da56363b0e6af2d4bca6ba227e0853d5cf5"
+      sha256 "249cb2ffdc1e4d67b22872962c23b1fcbab07c7f77dfb1f57c883b383c6bec41"
     end
   end
 
@@ -45,7 +43,12 @@ class Pockets < Formula
 
   def caveats
     <<~EOS
-      To keep Pockets running in the background so your saved URL always works:
+      Pockets works with either Podman (recommended default) or Docker.
+      If neither container engine is installed yet, install Podman:
+        brew install podman
+
+      To verify your runtime setup and keep Pockets running in the background:
+        pockets doctor --bootstrap
         brew services start pockets
         pockets open
 
