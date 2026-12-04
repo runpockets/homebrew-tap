@@ -4,36 +4,36 @@
 class Pockets < Formula
   desc "Local-first home for personal self-hosted web apps"
   homepage "https://github.com/runpockets/pockets"
-  version "0.5.1"
+  version "0.5.2"
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/runpockets/pockets/releases/download/v0.5.1"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "8446d0f3f1eb77eb8595ac56fc165199c87e5cd7a0fc96e23f82c8e06f021eb2"
-    sha256 cellar: :any_skip_relocation, ventura:       "a61035828fcb196f16e4bf836d5ce767212f171a00e52c776e5fd4cf4deda4c2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "265f895ca9f492245aff8b1f5a3054340ac1489ae3eb8f6c48b7c093dae9f6a2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "83b0b6c434d597cb926bf639f9415c4811fbea242ad4d0d11dd6265587ffb20a"
+    root_url "https://github.com/runpockets/pockets/releases/download/v0.5.2"
+    sha256 cellar: :any_skip_relocation, arm64_ventura: "97a1db96df3d5d945b4e3e1b170284cbe5e5dd7cc5aa145b621c57ecf9764263"
+    sha256 cellar: :any_skip_relocation, ventura:       "e70c75fc69b3fb401623060ffdc1a4a42daabcdac9dfb94060e35a8551e82032"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "650399840faba1d05898c752f30088fcb87f2c880d912ad02144cb262d693700"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "9f405232d04c619349386f778c26aed8e71ae24a642004332b33696f83346fe1"
   end
 
   on_macos do
     on_arm do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "0817f178981d87e3ee712855dcc36d116aece840fd327265ff6d215b8f7bb77d"
+      sha256 "af1044157fbef0ae65f4d3ce53ad9d4247b59a0a0786f871ccb437b5942caf49"
     end
     on_intel do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "e6be9a3a6ec22a525cde76e5f3e2c09abf51bc5298aad1b9c5c21de26de3c0c8"
+      sha256 "4bad27f2793d84700d40da30ac0f6a045e06632e3458554b469fff24c2749948"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "b6394931672b049d520a6a62425ed6ad065e55041e550cc10d0ce4d80af9ded1"
+      sha256 "0d7ddb815722c42126730d67374b81008d2d1137039863f0a5e5107b25a44ff2"
     end
     on_intel do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "02042734b4a53fe1a5badcb00fc3f0cb235f8834b6b0951aabab6e93cfe12427"
+      sha256 "1a71d57e5f5e9359406a05792a3439ed61c75f5ff6af79a2bacadc17103c1d1f"
     end
   end
 
@@ -62,6 +62,10 @@ class Pockets < Formula
 
       After opening once in your browser, bookmark http://pockets.localhost:18786/
       (or use Safari "Add to Dock" / Chrome "Install App").
+
+      Running headless on a Mac mini or accessing from another device?
+      Enable private Tailscale HTTPS access and print a sign-in link:
+        pockets tailscale on
 
       To uninstall Pockets later (and optionally remove its data and Podman):
         pockets uninstall
