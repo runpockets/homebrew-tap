@@ -4,28 +4,36 @@
 class Pockets < Formula
   desc "Local-first home for personal self-hosted web apps"
   homepage "https://github.com/runpockets/pockets"
-  version "0.5.0"
+  version "0.5.1"
   license "Apache-2.0"
+
+  bottle do
+    root_url "https://github.com/runpockets/pockets/releases/download/v0.5.1"
+    sha256 cellar: :any_skip_relocation, arm64_ventura: "8446d0f3f1eb77eb8595ac56fc165199c87e5cd7a0fc96e23f82c8e06f021eb2"
+    sha256 cellar: :any_skip_relocation, ventura:       "a61035828fcb196f16e4bf836d5ce767212f171a00e52c776e5fd4cf4deda4c2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "265f895ca9f492245aff8b1f5a3054340ac1489ae3eb8f6c48b7c093dae9f6a2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "83b0b6c434d597cb926bf639f9415c4811fbea242ad4d0d11dd6265587ffb20a"
+  end
 
   on_macos do
     on_arm do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "2f1f754002b0ad0d0381da618b6dc2be002c96543647ff362e3bdaf5ca4c8136"
+      sha256 "0817f178981d87e3ee712855dcc36d116aece840fd327265ff6d215b8f7bb77d"
     end
     on_intel do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "3e2157c555279b79803c7d7a64f9a0beb6ebd4a6090917dce51a3bb9b2c50314"
+      sha256 "e6be9a3a6ec22a525cde76e5f3e2c09abf51bc5298aad1b9c5c21de26de3c0c8"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "7e9a62404613188744a4df321b7affff6d60f39550c84a14bd5c7d67871bf025"
+      sha256 "b6394931672b049d520a6a62425ed6ad065e55041e550cc10d0ce4d80af9ded1"
     end
     on_intel do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "249cb2ffdc1e4d67b22872962c23b1fcbab07c7f77dfb1f57c883b383c6bec41"
+      sha256 "02042734b4a53fe1a5badcb00fc3f0cb235f8834b6b0951aabab6e93cfe12427"
     end
   end
 
