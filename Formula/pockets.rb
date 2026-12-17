@@ -4,36 +4,36 @@
 class Pockets < Formula
   desc "Local-first home for personal self-hosted web apps"
   homepage "https://github.com/runpockets/pockets"
-  version "0.7.2"
+  version "0.7.5"
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/runpockets/pockets/releases/download/v0.7.2"
-    sha256 cellar: :any_skip_relocation, arm64_ventura: "70defe807101f1aefd2e0a6c1781fefa26b7f33de974fe7ed0fc18d4057ff282"
-    sha256 cellar: :any_skip_relocation, ventura:       "9a1f669bdd999d21951b25fbc06426860284ac0fff66e2f3b92187fb6d04708e"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "d0865dc6a4403e9022f2b569a11fbb6fe48f9b5cf3954035b7c58c67a1c3453b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "68f2576e523f67cc3f46612cc039058d1dd3f55a0d9d135a822cf288bd20a551"
+    root_url "https://github.com/runpockets/pockets/releases/download/v0.7.5"
+    sha256 cellar: :any_skip_relocation, arm64_ventura: "40ba3781b066e4ef99f4d50fde18cde82de5b141cb50f7104d411e584cd930b5"
+    sha256 cellar: :any_skip_relocation, ventura:       "8a6f6910b8c1b0e2305f947e2aa75d1b1fcaed9710a5c3f41bbd7fe91113375c"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "2c481427290304ac8f9b4fe08137de103f21ed0c4d8ccc0188a354825344856b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3c05b08f21109e086edb052f3aba13070815234926a81375b5022dad11b19db3"
   end
 
   on_macos do
     on_arm do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "29ed3c1a39717e1730437e839f3211ffe46220dff3f331f482714be6037ec4b7"
+      sha256 "cad14199fd49f05ab6125da229e09b6db49b0b4264c19f473a27da14ffa728fd"
     end
     on_intel do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "d9e78c49bcd48d10917c3450559ee71337b5c37b070ef564d4daf0bd014cc1ef"
+      sha256 "265fe0bb90481f6ad33accca23090909762ca30993df14bbc6f7245bc13e9aa7"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "75b02f745e8e196e5f7ef782cb0459851bc5f3b1e26bb9485749b333008a9ffb"
+      sha256 "46bc7eb6a0784fe2f4f632121e9cdd8b2263789ed4c1bbf41a0ba40e86f4591b"
     end
     on_intel do
       url "https://github.com/runpockets/pockets/releases/download/v#{version}/pockets-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "bc470d5ec34cfb68e6da6603f1a524ebc53188004dbe8fe9adcab7982592e4fa"
+      sha256 "fc5b340bc54954b3bcdf81c79b5cc00b01f54db1e5dd0d290e966a8f68b02414"
     end
   end
 
